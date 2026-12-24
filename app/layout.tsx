@@ -9,12 +9,16 @@ const condensed = Barlow_Condensed({ variable: "--font-condensed", weight: ["600
 const title = `${PROFILE.name} — ${PROFILE.role}`;
 const description = "Ride a delivery bike through Saigon to see the work of a full-stack developer: payments, sign-in and AI features shipped to production.";
 
+// Vercel sets this to the project's production domain, so there is no address to maintain here
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const url = host ? `https://${host}` : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(PROFILE.url),
+  metadataBase: new URL(url),
   title,
   description,
   authors: [{ name: PROFILE.name }],
-  openGraph: { title, description, type: "website", url: PROFILE.url },
+  openGraph: { title, description, type: "website", url },
 };
 
 export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" };

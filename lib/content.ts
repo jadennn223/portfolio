@@ -7,9 +7,8 @@ export const PROFILE = {
   email: "duylvd2002@gmail.com",
   phone: "+84 964 987 169",
   linkedin: "https://www.linkedin.com/in/jadennn223",
-  github: "https://github.com/devdoubled",
+  github: "https://github.com/jadennn223",
   cv: "/cv.pdf",
-  url: "https://devdoubled.info.vn",
 };
 
 export type Block =
