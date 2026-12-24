@@ -1,42 +1,28 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+import { PROFILE } from "@/lib/content";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const barlow = Barlow({ variable: "--font-barlow", weight: ["400", "500", "600", "700"], subsets: ["latin", "vietnamese"] });
+const condensed = Barlow_Condensed({ variable: "--font-condensed", weight: ["600", "700"], subsets: ["latin", "vietnamese"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${PROFILE.name} — ${PROFILE.role}`;
+const description = "Ride a delivery bike through Saigon to see the work of a full-stack developer: payments, sign-in and AI features shipped to production.";
 
 export const metadata: Metadata = {
-  title: "Lê Vũ Đình Duy — Full Stack Developer",
-  description:
-    "Full Stack Developer with production experience across NestJS microservices, Next.js, and React Native. Building systems at scale, AI-augmented.",
-  keywords: ["Full Stack Developer", "NestJS", "Next.js", "React Native", "TypeScript", "Vietnam"],
-  authors: [{ name: "Lê Vũ Đình Duy" }],
-  openGraph: {
-    title: "Lê Vũ Đình Duy — Full Stack Developer",
-    description: "Building production systems at scale. AI-augmented, end-to-end.",
-    type: "website",
-    url: "https://devdoubled.info.vn",
-  },
+  metadataBase: new URL(PROFILE.url),
+  title,
+  description,
+  authors: [{ name: PROFILE.name }],
+  openGraph: { title, description, type: "website", url: PROFILE.url },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+    <html lang="en" className={`${barlow.variable} ${condensed.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
